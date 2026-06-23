@@ -907,6 +907,36 @@ a:focus-visible {
   color: var(--color-accent);
 }
 
+/* ====== MOBILE: motion-off by default (no scroll-linked IO на узких viewport) ====== */
+/* Канон microinteractions.md: scroll-linked animations выключены ниже 40rem.
+   И как побочный эффект — никакого IntersectionObserver opacity-0 → 1 на мобильном,
+   потому что intersection на длинных страницах срабатывает с задержкой. */
+@media (max-width: 40rem) {
+  .reveal,
+  .stats,
+  .pullquote,
+  .steps__item,
+  .pilot,
+  .article__rule {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .masthead__issue,
+  .masthead__brand,
+  .masthead__sub,
+  .masthead__nav {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .steps__item,
+  .steps__num,
+  .steps__body {
+    transition: none !important;
+  }
+}
+
 /* ====== REDUCED MOTION ====== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
