@@ -166,6 +166,25 @@ a:focus-visible {
   background: var(--color-paper);
 }
 
+@media (max-width: 40rem) {
+  /* На мобильном — компактнее, чтобы issue-line помещался без переноса */
+  .masthead {
+    padding: var(--space-3) var(--space-2) var(--space-2);
+  }
+  /* Issue-line: вместо 3 span в ряд (где крайние упираются в границы)
+     делаем flex-wrap, и уменьшаем gap */
+  .masthead__issue {
+    flex-wrap: wrap;
+    gap: 0.3em var(--space-2);
+    row-gap: 0.25em;
+    line-height: 1.4;
+  }
+  /* Sub-line "Цифровой помощник ГКУ..." — обрезать края */
+  .masthead__sub {
+    padding: 0 var(--space-1);
+  }
+}
+
 .masthead__issue {
   display: flex;
   justify-content: space-between;
@@ -225,11 +244,23 @@ a:focus-visible {
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  /* На мобильном: горизонтальный скролл без переноса,
+     чтобы длинные пункты ("преамбулапредложение...") не ломались */
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
 }
+.masthead__nav::-webkit-scrollbar { display: none; }
 
 .masthead__nav a {
   color: var(--color-ink);
   text-decoration: none;
+  white-space: nowrap;        /* никогда не переносить посередине слова */
+  scroll-snap-align: start;
+  flex-shrink: 0;              /* не сжимать, пусть скроллится */
 }
 .masthead__nav a:hover { color: var(--color-accent); }
 
