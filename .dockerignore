@@ -1,0 +1,13 @@
+# Ничего лишнего в build-контекст не тащим
+node_modules
+.git
+.gitignore
+README.md
+.dockerignore
+*.log
+*.tmp
+*.bundle
+.DS_Store
+Thumbs.db
+.vscode
+.idea
