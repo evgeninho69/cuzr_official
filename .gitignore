@@ -1,0 +1,24 @@
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor backups
+*.swp
+*.swo
+*~
+*.bak
+
+# Logs / temp
+*.log
+*.tmp
+
+# Build / dependency directories (на случай если когда-нибудь добавим)
+node_modules/
+dist/
+build/
+.env
+.env.local

@@ -1,0 +1,944 @@
+/* designer-moy · genre: editorial · macrostructure: Long Document
+ * theme: Newsprint · tone: editorial · anchor hue: 50 (тёплый овсяный)
+ * enrichment: none (typography-only) · nav: N6 Masthead · footer: Ft4 Dense colophon
+ * pre-emit critique: P5 H5 E5 S5 R5 V5
+ *
+ * Палитра — тёплый овсяный, тон-катлон ink-blue на акцент.
+ * Лендинг читается как документ/меморандум для ЛПР, а не как маркетинговый сайт.
+ */
+
+:root {
+  /* Paper (тёплая овсяная бумага) */
+  --color-paper:    oklch(97% 0.012 80);
+  --color-paper-2:  oklch(94% 0.014 80);
+  --color-rule:     oklch(82% 0.010 80);
+  --color-rule-soft:oklch(89% 0.012 80);
+
+  /* Ink (тёмно-сепия, не чёрный) */
+  --color-ink:      oklch(22% 0.012 60);
+  --color-ink-soft: oklch(42% 0.012 65);
+  --color-muted:    oklch(56% 0.010 70);
+
+  /* Accent — глубокий ink-blue (чиновничий, не кричащий) */
+  --color-accent:   oklch(36% 0.085 245);
+  --color-accent-2: oklch(48% 0.105 245);
+  --color-focus:    oklch(50% 0.18 245);
+
+  /* Сематика */
+  --color-bg:       var(--color-paper);
+  --color-fg:       var(--color-ink);
+  --color-border:   var(--color-rule);
+  --color-link:     var(--color-accent);
+  --color-link-hover: var(--color-accent-2);
+
+  /* Type */
+  --font-display:   "Fraunces", "Source Serif 4", Georgia, ui-serif, serif;
+  --font-body:      "Newsreader", "Source Serif 4", Georgia, ui-serif, serif;
+  --font-mono:      "JetBrains Mono", "Geist Mono", ui-monospace, monospace;
+
+  /* Scale (1.25 major third, body 17px) */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1.0625rem;   /* 17px — comfortable reading */
+  --text-md:   1.25rem;
+  --text-lg:   1.5rem;
+  --text-xl:   1.875rem;
+  --text-2xl:  2.25rem;
+  --text-3xl:  clamp(2.25rem, 4vw + 0.5rem, 3.25rem);
+  --text-display: clamp(2.5rem, 5vw + 0.5rem, 4.25rem);
+
+  /* Spacing (8-pt) */
+  --space-1:  0.5rem;
+  --space-2:  1rem;
+  --space-3:  1.5rem;
+  --space-4:  2rem;
+  --space-5:  3rem;
+  --space-6:  4rem;
+  --space-7:  6rem;
+  --space-8:  8rem;
+
+  /* Rules */
+  --rule: 1px;
+  --rule-strong: 2px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 180ms;
+  --dur-base: 280ms;
+
+  /* Page measure */
+  --measure: 64ch;
+  --measure-wide: 84ch;
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
+html { background: var(--color-bg); }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-fg);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern", "liga", "onum";
+  text-rendering: optimizeLegibility;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: normal;          /* italic headers BANNED */
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-display);
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+  font-weight: 500;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+/* Body */
+p {
+  margin: 0 0 var(--space-2) 0;
+  max-width: var(--measure);
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+strong { font-weight: 600; }
+em { font-style: italic; }      /* italic only in body emphasis */
+
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-short) var(--ease-out),
+              text-decoration-thickness var(--dur-short) var(--ease-out);
+}
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ====== MASTHEAD (N6 Newspaper masthead) ====== */
+.masthead {
+  border-bottom: var(--rule-strong) solid var(--color-ink);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background: var(--color-paper);
+}
+
+.masthead__issue {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule) solid var(--color-rule);
+  margin-bottom: var(--space-3);
+}
+
+.masthead__brand {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 500;
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  text-align: center;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.masthead__brand sup {
+  font-size: 0.32em;
+  font-style: normal;
+  vertical-align: super;
+  letter-spacing: 0.05em;
+  margin-left: 0.3em;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.masthead__sub {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
+  letter-spacing: 0.01em;
+}
+
+.masthead__nav {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: var(--rule) solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.masthead__nav a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.masthead__nav a:hover { color: var(--color-accent); }
+
+/* ====== HERO (long-document opening) ====== */
+.lede {
+  max-width: 38rem;
+  margin: var(--space-7) auto var(--space-6);
+  padding: 0 var(--space-4);
+  text-align: left;
+}
+
+.lede__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-3);
+  display: inline-block;
+}
+
+.lede__title {
+  font-size: var(--text-display);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.lede__title em {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 80;
+  color: var(--color-accent);
+}
+
+.lede__deck {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.lede__byline {
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: var(--rule) solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* ====== ARTICLE (long-document body) ====== */
+.article {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.article__rule {
+  border: none;
+  border-top: var(--rule) solid var(--color-rule);
+  margin: var(--space-6) 0;
+  position: relative;
+}
+.article__rule::before {
+  content: "§";
+  position: absolute;
+  top: -0.6em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-paper);
+  padding: 0 var(--space-2);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-md);
+  color: var(--color-muted);
+}
+
+.article__section {
+  margin-bottom: var(--space-6);
+}
+
+.article__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-1);
+  display: block;
+}
+
+.article__h {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  font-variation-settings: "opsz" 100, "SOFT" 50;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.article__h em {
+  font-style: italic;
+  font-variation-settings: "opsz" 100, "SOFT" 100;
+  color: var(--color-accent);
+}
+
+.article__p {
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color-ink);
+  max-width: var(--measure);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.article__p--lead {
+  font-size: var(--text-md);
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+/* Pull quote */
+.pullquote {
+  margin: var(--space-5) 0;
+  padding: var(--space-3) 0;
+  border-top: var(--rule) solid var(--color-ink);
+  border-bottom: var(--rule) solid var(--color-ink);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 100, "SOFT" 80;
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--color-ink);
+  text-align: left;
+}
+.pullquote__src {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--color-muted);
+}
+
+/* ====== STAT STRIP (T4 Numbered stat strip) ====== */
+.stats {
+  margin: var(--space-5) 0;
+  padding: var(--space-4) 0;
+  border-top: var(--rule) solid var(--color-rule);
+  border-bottom: var(--rule) solid var(--color-rule);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  max-width: 100%;
+}
+
+.stat__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-size: var(--text-3xl);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-1);
+  display: block;
+}
+
+.stat__lbl {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  line-height: 1.3;
+  display: block;
+}
+
+@media (max-width: 40rem) {
+  .stats { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+}
+
+/* ====== STEPS (F4 Step sequence — for product narrative) ====== */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 0;
+  counter-reset: step;
+}
+
+.steps__item {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: var(--rule) solid var(--color-rule);
+}
+
+.steps__item:last-child {
+  border-bottom: var(--rule) solid var(--color-rule);
+}
+
+.steps__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  padding-top: 0.18em;
+}
+
+.steps__num::before {
+  content: counter(step, decimal-leading-zero);
+}
+
+.steps__body h3 {
+  margin: 0 0 var(--space-1) 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.steps__body p {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+/* ====== TWO-LPR BLOCKS (двухколоночный layout для двух аудиторий) ====== */
+.audience {
+  margin: var(--space-5) 0 0;
+}
+
+.audience__row {
+  display: grid;
+  grid-template-columns: 14ch 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: var(--rule) solid var(--color-rule);
+}
+.audience__row:last-child { border-bottom: var(--rule) solid var(--color-rule); }
+
+.audience__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-top: 0.18em;
+  line-height: 1.3;
+}
+
+.audience__body h3 {
+  margin: 0 0 var(--space-1) 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-style: normal;
+}
+
+.audience__body p {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-ink);
+  max-width: var(--measure-wide);
+}
+
+@media (max-width: 40rem) {
+  .audience__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+
+/* ====== PILOT CTA (вместо финального CTA — программа пилота) ====== */
+.pilot {
+  margin: var(--space-7) auto;
+  max-width: 38rem;
+  padding: var(--space-4);
+  background: var(--color-paper-2);
+  border: var(--rule) solid var(--color-ink);
+  position: relative;
+}
+
+.pilot__num {
+  position: absolute;
+  top: -0.6em;
+  left: var(--space-3);
+  background: var(--color-paper);
+  padding: 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.pilot h2 {
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: var(--text-2xl);
+}
+
+.pilot__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: var(--rule) solid var(--color-rule);
+  border-bottom: var(--rule) solid var(--color-rule);
+}
+
+.pilot__kpi {
+  text-align: left;
+}
+
+.pilot__kpi b {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 100, "SOFT" 80;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--color-ink);
+  letter-spacing: -0.018em;
+  margin-bottom: 0.15em;
+}
+
+.pilot__kpi span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  line-height: 1.3;
+  display: block;
+}
+
+@media (max-width: 40rem) {
+  .pilot__kpis { grid-template-columns: 1fr; }
+}
+
+/* C1 outlined chip + C3 typographic link в пилоте */
+.pilot__cta {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7em 1.2em;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: var(--rule-strong) solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out),
+              color var(--dur-short) var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.btn--ghost {
+  border-color: transparent;
+  padding-inline: 0;
+}
+.btn--ghost:hover {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.btn__arrow {
+  display: inline-block;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
+}
+
+/* Контактный блок внутри пилота */
+.pilot__contact {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-2);
+  border-top: var(--rule) solid var(--color-rule);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.pilot__contact-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.pilot__contact a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+.pilot__contact a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ====== COLOPHON (Ft4 Dense typographic) ====== */
+.colophon {
+  margin-top: var(--space-7);
+  padding: var(--space-4);
+  border-top: var(--rule-strong) solid var(--color-ink);
+  background: var(--color-paper-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.colophon__row {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  gap: var(--space-3);
+  padding: 0.35em 0;
+}
+.colophon__row + .colophon__row {
+  border-top: var(--rule) dashed var(--color-rule);
+}
+.colophon__row dt {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+}
+.colophon__row dd {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .colophon__row { grid-template-columns: 1fr; gap: 0; }
+  .colophon__row dt { margin-bottom: 0.2em; }
+}
+
+/* ====== MOTION (editor's breath — one orchestrated entrance) ====== */
+
+/* Каждая секция article/.lede/.pilot/.colophon приходит на сцену один раз.
+   Stagger 60 ms, общая длительность не больше ~500 ms. После — просто есть.
+   Никаких scroll-staggered fade-up на каждый шаг. Это long-document, не bento. */
+.reveal {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 460ms var(--ease-out),
+              transform 460ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Masthead — первая. Появляется чуть иначе: как печатный станок,
+   две линии ink-rule "раскрываются" слева направо. */
+.masthead__issue {
+  transform-origin: left center;
+  animation: rule-open 700ms var(--ease-out) both;
+}
+.masthead__brand {
+  opacity: 0;
+  transform: translateY(-4px);
+  animation: masthead-in 900ms var(--ease-out) 220ms both;
+}
+.masthead__sub,
+.masthead__nav {
+  opacity: 0;
+  animation: fade-in 600ms var(--ease-out) 540ms both;
+}
+.masthead__nav { animation-delay: 700ms; }
+
+@keyframes rule-open {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes masthead-in {
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+/* Stats: тонкое заполнение чернилами — слева направо за 1.2 с */
+.stats {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 500ms var(--ease-out),
+              transform 500ms var(--ease-out);
+}
+.stats.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Стат-цифры: tick-up через CSS counter-animation-style rAF.
+   Разметка .stat__num[data-target] -- атрибут целевого числа. */
+.stat__num[data-target] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pull-quote: тонкая типографическая «засечка» слева при появлении */
+.pullquote {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 600ms var(--ease-out),
+              transform 600ms var(--ease-out);
+}
+.pullquote.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Step rows: едва заметный slide-in. Не stagger через JS, через CSS-переменную --i */
+.steps__item {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 360ms var(--ease-out),
+              transform 360ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+.steps__item.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hover на строке шага: номер уплывает чуть вправо, body — чуть вправо.
+   Один сигнал, никакого shadow-lift. */
+.steps__item {
+  cursor: default;
+}
+.steps__num {
+  transition: transform 200ms var(--ease-out),
+              color 200ms var(--ease-out);
+}
+.steps__body {
+  transition: transform 200ms var(--ease-out);
+}
+.steps__item:hover .steps__num {
+  transform: translateX(3px);
+  color: var(--color-accent-2);
+}
+.steps__item:hover .steps__body {
+  transform: translateX(2px);
+}
+
+/* Audience-row hover — появление квадратного accent-маркера слева */
+.audience__row {
+  position: relative;
+  transition: padding-left 200ms var(--ease-out);
+}
+.audience__row::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  transform: translateY(-50%) scale(0);
+  transition: transform 220ms var(--ease-out);
+}
+.audience__row:hover::before {
+  transform: translateY(-50%) scale(1);
+}
+
+/* Pilot CTA: тонкая тень, имитация "подняли перо" */
+.pilot {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms var(--ease-out),
+              transform 600ms var(--ease-out);
+}
+.pilot.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Кнопка — стандартный press recipe (motion.md, Button press) */
+.btn {
+  transition: background-color var(--dur-short) var(--ease-out),
+              color var(--dur-short) var(--ease-out),
+              transform 120ms var(--ease-out),
+              border-color var(--dur-short) var(--ease-out);
+}
+.btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Masthead nav-link — подчёркивание "от руки": рисуем снизу вверх */
+.masthead__nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.masthead__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-out);
+}
+.masthead__nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Article rule § — лёгкое "сжатие" ширины при появлении */
+.article__rule {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 500ms var(--ease-out);
+}
+.article__rule.is-in {
+  transform: scaleX(1);
+}
+
+/* Masthead issue-line — drop-cap маркер */
+.masthead__issue span:first-child::before {
+  content: "■  ";
+  color: var(--color-accent);
+}
+
+/* ====== REDUCED MOTION ====== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .stats,
+  .pullquote,
+  .steps__item,
+  .pilot,
+  .article__rule {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .masthead__issue { transform: none !important; }
+  .masthead__brand,
+  .masthead__sub,
+  .masthead__nav { opacity: 1 !important; }
+  .steps__item:hover .steps__num,
+  .steps__item:hover .steps__body { transform: none !important; }
+}
+
+/* ====== PRINT ====== */
+@media print {
+  body { background: white; }
+  .masthead__nav, .btn { display: none; }
+  .reveal, .stats, .pullquote, .steps__item, .pilot, .article__rule {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

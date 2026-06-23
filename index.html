@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЦУЗР в MAX — меморандум о пилоте</title>
+  <meta name="description" content="Цифровой помощник ГКУ «ЦУЗР Тверской области» в национальном мессенджере MAX. Меморандум для руководства учреждения и региональной власти.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,30..100;1,9..144,400..600,30..100&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <script>
+    // IntersectionObserver-driven entrance + number tick.
+    // Один источник правды: --i в DOM задаёт порядок секций и шагов.
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) {
+        // Сразу всё visible — CSS это увидит и отключит transitions.
+        document.documentElement.classList.add('reduced-motion');
+        return;
+      }
+
+      // ===== Reveal sections + rules =====
+      var reveal = document.querySelectorAll('.reveal, .article__rule, .stats, .pullquote, .pilot');
+      if ('IntersectionObserver' in window && reveal.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        reveal.forEach(function (el) { io.observe(el); });
+      } else {
+        reveal.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      // ===== Step rows stagger via --i =====
+      document.querySelectorAll('.steps__item').forEach(function (el, idx) {
+        el.style.setProperty('--i', idx);
+        if ('IntersectionObserver' in window) {
+          var io2 = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io2.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.08 });
+          io2.observe(el);
+        } else {
+          el.classList.add('is-in');
+        }
+      });
+
+      // ===== Number tick on .stat__num[data-target] =====
+      // Аккуратный 1.2 с ease-out, от 0 до целого значения.
+      // Для значений с суффиксом (200+) — отдельный data-suffix.
+      var nums = document.querySelectorAll('.stat__num[data-target]');
+      if ('IntersectionObserver' in window && nums.length) {
+        var ioNum = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var el = e.target;
+            var target = parseFloat(el.getAttribute('data-target')) || 0;
+            var suffix = el.getAttribute('data-suffix') || '';
+            var isInt = target === Math.floor(target);
+            var dur = 1200;
+            var start = null;
+            function step(ts) {
+              if (start === null) start = ts;
+              var p = Math.min(1, (ts - start) / dur);
+              // ease-out
+              var eased = 1 - Math.pow(1 - p, 3);
+              var v = target * eased;
+              el.textContent = (isInt ? Math.floor(v).toLocaleString('ru-RU') : v.toFixed(1)) + suffix;
+              if (p < 1) requestAnimationFrame(step);
+              else el.textContent = (isInt ? target.toLocaleString('ru-RU') : target.toString()) + suffix;
+            }
+            requestAnimationFrame(step);
+            ioNum.unobserve(el);
+          });
+        }, { threshold: 0.4 });
+        nums.forEach(function (el) { ioNum.observe(el); });
+      }
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ============= MASTHEAD ============= -->
+<header class="masthead" role="banner">
+  <div class="masthead__issue">
+    <span>№ 001 / пилот</span>
+    <span>23.06.2026 · тверь</span>
+    <span>меморандум</span>
+  </div>
+  <h1 class="masthead__brand">ЦУЗР <sup>в MAX</sup></h1>
+  <p class="masthead__sub">Цифровой помощник ГКУ «Центр управления земельными ресурсами Тверской области» в национальном мессенджере.</p>
+  <nav class="masthead__nav" aria-label="оглавление">
+    <a href="#preamble">преамбула</a>
+    <a href="#offering">предложение</a>
+    <a href="#institution">учреждению</a>
+    <a href="#region">региону</a>
+    <a href="#pilot">пилот</a>
+  </nav>
+</header>
+
+<!-- ============= LEDE ============= -->
+<section class="lede reveal" aria-labelledby="lede-title" style="--i: 0">
+  <span class="lede__kicker">к рассмотрению руководства</span>
+  <h2 class="lede__title" id="lede-title">Земля без <em>очереди</em>.</h2>
+  <p class="lede__deck">Учреждение, через которое проходит каждый неразграниченный участок Тверской области, сегодня принимает заявителей <strong>один день в неделю, в одном окне, в одном кабинете</strong>. Цифровой помощник в MAX снимает эту точку боли — для граждан и для самого учреждения.</p>
+  <p class="lede__byline">
+    <span>подготовлено: рабочая группа</span>
+    <span>адресат: директор ГКУ «ЦУЗР ТО»</span>
+    <span>копия: зам. министра имущественных отношений ТО</span>
+  </p>
+</section>
+
+<!-- ============= ARTICLE ============= -->
+<main class="article" role="main">
+
+  <hr class="article__rule" aria-hidden="true">
+
+  <!-- Преамбула -->
+  <section class="article__section reveal" id="preamble" style="--i: 1">
+    <span class="article__num">i. преамбула</span>
+    <h3 class="article__h">Почему это <em>сейчас</em>.</h3>
+    <p class="article__p article__p--lead">28 мая 2026 года на сайте учреждения опубликовано сообщение о появлении в MAX официального канала главы региона. Это сигнал: Тверская область идёт в национальный мессенджер всерьёз. ГКУ «ЦУЗР» — логичный следующий шаг: подведомственное учреждение, услугами которого пользуются тысячи арендаторов и заявителей.</p>
+    <p class="article__p">С 30 марта 2025 года обращения в учреждение принимаются только через Госуслуги с подтверждённой учётной записью или через МФЦ. Это правильно с точки зрения закона — но отрезает значительную часть аудитории: пожилых арендаторов, ИП из районов без МФЦ, граждан, которым нужно просто узнать баланс по договору. Телефонные линии учреждения перегружены. Приёмные часы — вторник, с 9:30 до 16:00, кабинеты 511 и 512.</p>
+    <p class="article__p">Мы предлагаем дополнить существующие каналы цифровым помощником в MAX — там, где жители региона уже проводят время.</p>
+  </section>
+
+  <hr class="article__rule" aria-hidden="true">
+
+  <!-- Что предлагаем -->
+  <section class="article__section reveal" id="offering" style="--i: 2">
+    <span class="article__num">ii. предложение</span>
+    <h3 class="article__h">Что именно мы <em>предлагаем</em>.</h3>
+    <p class="article__p">Решение состоит из двух связанных продуктов. Первый — официальный канал учреждения в MAX: через него жители и арендаторы получают оперативные новости, извещения об аукционах, изменения реквизитов и обновления перечня должников — то, что сегодня публикуется текстом в ленте сайта и доходит до аудитории постфактум. Второй — мини-приложение внутри мессенджера с семью сценариями самообслуживания: через них заявитель решает типовые задачи — от подбора участка до получения заполненного бланка заявления — не выезжая в Тверь и не дожидаясь вторничного приёма в кабинетах 511 и 512.</p>
+
+    <ol class="steps" role="list">
+      <li class="steps__item">
+        <span class="steps__num" aria-hidden="true"></span>
+        <div class="steps__body">
+          <h3>Подобрать земельный участок</h3>
+          <p>Поиск по базе лотов: район, категория земель, разрешённое использование, площадь, бюджет. Подписка на новые лоты с заданными параметрами — push'ом в MAX при появлении.</p>
+        </div>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num" aria-hidden="true"></span>
+        <div class="steps__body">
+          <h3>Проверить задолженность по аренде</h3>
+          <p>Поиск по номеру договора аренды или кадастровому номеру участка. Бот возвращает текущий баланс, историю начислений и актуальные реквизиты для оплаты. Разгружает вторничный приём и снимает типовую нагрузку с телефонных линий учреждения.</p>
+        </div>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num" aria-hidden="true"></span>
+        <div class="steps__body">
+          <h3>Получить заполненное заявление</h3>
+          <p>Одиннадцать типов заявлений с сайта учреждения. Бот собирает параметры в диалоге и возвращает готовый документ с подставленными данными — для подачи через Госуслуги или МФЦ.</p>
+        </div>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num" aria-hidden="true"></span>
+        <div class="steps__body">
+          <h3>Подать межевой план</h3>
+          <p>Единственный канал учреждения, который сегодня ещё работает по электронной почте — mp_cuzr@tvobl.ru. Бот принимает файл, проверяет формат и подтверждает получение push'ом с входящим номером.</p>
+        </div>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num" aria-hidden="true"></span>
+        <div class="steps__body">
+          <h3>Рассчитать арендную плату</h3>
+          <p>По кадастровому номеру — ориентировочный расчёт за текущий год с учётом действующей ставки, кадастровой стоимости и инфляции. Закрывает большинство звонков «а сколько мне платить».</p>
+        </div>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num" aria-hidden="true"></span>
+        <div class="steps__body">
+          <h3>График и контакты</h3>
+          <p>Приёмные часы, три телефонные линии по темам, схема проезда. Раздел «[В РАЗРАБОТКЕ]» на сайте живёт так уже год — мы закрываем его в первую очередь.</p>
+        </div>
+      </li>
+      <li class="steps__item">
+        <span class="steps__num" aria-hidden="true"></span>
+        <div class="steps__body">
+          <h3>Задать вопрос оператору</h3>
+          <p>Эскалация для сложных случаев. Тикет привязан к заявителю, попадает в админку учреждения, ответ приходит push'ом. Не заменяет существующие каналы — дополняет.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="article__rule" aria-hidden="true">
+
+  <!-- Двух-ЛПР секция -->
+  <section class="article__section reveal" id="institution" style="--i: 3">
+    <span class="article__num">iii. две аудитории</span>
+    <h3 class="article__h">Что это даёт <em>учреждению</em> и <em>региону</em>.</h3>
+    <p class="article__p">Один и тот же продукт решает разные задачи для двух уровней принятия решений. Ниже — аргументы для каждого.</p>
+
+    <div class="audience">
+      <div class="audience__row">
+        <div class="audience__label">учреждению</div>
+        <div class="audience__body">
+          <h3>Снижение нагрузки на приёмные часы</h3>
+          <p>До 70 % обращений по телефону и на личном приёме — типовые: «узнать задолженность», «взять реквизиты», «какой график», «как подать заявление». Бот закрывает эти вопросы круглосуточно. Приёмные сотрудники освобождаются для работы со сложными кейсами — там, где нужна экспертиза, а не справка.</p>
+        </div>
+      </div>
+      <div class="audience__row">
+        <div class="audience__label">учреждению</div>
+        <div class="audience__body">
+          <h3>Прозрачность работы с должниками</h3>
+          <p>Перечень должников на 31 марта 2026 года — более 200 организаций, включая ПАО «МТС», «Газпром», «Ростелеком», «Мегафон», ОАО «РЖД». Публичный канал в MAX с автопубликацией изменений по перечню — это антикоррупционный сигнал и одновременно сервис для добросовестных арендаторов, которые хотят проверить себя до публикации.</p>
+        </div>
+      </div>
+      <div class="audience__row">
+        <div class="audience__label">учреждению</div>
+        <div class="audience__body">
+          <h3>Снижение числа ошибок в заявлениях</h3>
+          <p>Одиннадцать типовых заявлений, которые сегодня заполняются заявителями вручную в Word. Бот собирает данные в диалоге и возвращает готовый файл — без опечаток в кадастровых номерах, без пропущенных полей. Меньше возвратов на доработку — меньше нагрузка на каждого специалиста.</p>
+        </div>
+      </div>
+
+      <div class="audience__row">
+        <div class="audience__label">региону</div>
+        <div class="audience__body">
+          <h3>Соответствие национальным целям цифровой трансформации</h3>
+          <p>Перевод массовой государственной услуги в национальный мессенджер — конкретный, измеримый вклад в показатели региона по цифровизации. MAX — российская платформа, суверенная инфраструктура, поддержанная на федеральном уровне. Соответствует политике импортозамещения в ИТ.</p>
+        </div>
+      </div>
+      <div class="audience__row">
+        <div class="audience__label">региону</div>
+        <div class="audience__body">
+          <h3>Экономический эффект на аукционах</h3>
+          <p>Сегодня информация о торгах публикуется текстом в ленте новостей — её невозможно фильтровать, на неё нельзя подписаться. Бот позволяет инвестору задать параметры («ИЖС в Калининском районе, до 2 млн рублей») и получать push'ом новые лоты. Шире охват → больше участников → выше конечная цена аукциона → больше поступлений в бюджет.</p>
+        </div>
+      </div>
+      <div class="audience__row">
+        <div class="audience__label">региону</div>
+        <div class="audience__body">
+          <h3>Канал коммуникации в кризисных ситуациях</h3>
+          <p>При изменениях реквизитов (как 27.10.2025), при технических сбоях на ГИС Торги, при экстренных обращениях граждан в период паводков или ЧС — MAX-канал становится оперативным рупором. Проверено на практике других регионов: канал губернатора в MAX уже используется для экстренных оповещений.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="article__rule" aria-hidden="true">
+
+  <!-- Цифры (для учреждения — стат-полоса) -->
+  <section class="article__section reveal" id="numbers" style="--i: 4">
+    <span class="article__num">iv. цифры сегодня</span>
+    <h3 class="article__h">Отправная точка — <em>текущая нагрузка</em>.</h3>
+    <p class="article__p">Цифры ниже — публичные данные с сайта учреждения. Они задают baseline, относительно которого мы измерим эффект пилота.</p>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem">
+        <span class="stat__num" data-target="200" data-suffix="+">200+</span>
+        <span class="stat__lbl">должников на 31.03.2026</span>
+      </div>
+      <div class="stat" role="listitem">
+        <span class="stat__num" data-target="11">11</span>
+        <span class="stat__lbl">типов заявлений на сайте</span>
+      </div>
+      <div class="stat" role="listitem">
+        <span class="stat__num" data-target="1">1</span>
+        <span class="stat__lbl">приёмный день в неделю</span>
+      </div>
+      <div class="stat" role="listitem">
+        <span class="stat__num" data-target="3">3</span>
+        <span class="stat__lbl">номера для связи с людьми</span>
+      </div>
+    </div>
+
+    <blockquote class="pullquote">
+      «Приём документов нарочным способом не осуществляется. Все дни — неприёмные. По понедельникам, средам и пятницам выдача документов не осуществляется».
+      <span class="pullquote__src">— порядок приёма, cuzr.tverreg.ru</span>
+    </blockquote>
+  </section>
+
+  <hr class="article__rule" aria-hidden="true">
+
+  <!-- Пилот -->
+  <section id="pilot" class="pilot" aria-labelledby="pilot-title">
+    <span class="pilot__num">предложение · пилот</span>
+    <h2 class="article__h" id="pilot-title">Что мы просим <em>сегодня</em>.</h2>
+    <p class="article__p">Три месяца пилота на территории Твери и Калининского района — там, где сосредоточено большинство лотов и арендаторов. За это время запускаем канал и мини-приложение, измеряем эффект, передаём учреждению админку и документацию.</p>
+
+    <div class="pilot__kpis" role="list">
+      <div class="pilot__kpi" role="listitem">
+        <b><span class="stat__num" data-target="90" data-suffix=" дней">90 дней</span></b>
+        <span>длительность пилота</span>
+      </div>
+      <div class="pilot__kpi" role="listitem">
+        <b><span class="stat__num" data-target="0" data-suffix=" ₽">0 ₽</span></b>
+        <span>для учреждения на старте</span>
+      </div>
+      <div class="pilot__kpi" role="listitem">
+        <b><span class="stat__num" data-target="7" data-suffix=" сценариев">7 сценариев</span></b>
+        <span>в мини-приложении MAX</span>
+      </div>
+    </div>
+
+    <p class="article__p">По итогам пилота — отчёт с метриками: число обращений в бот, доля закрытых без участия оператора, экономия рабочего времени сотрудников учреждения, динамика подписчиков канала. На основании отчёта — решение о масштабировании на всю территорию Тверской области.</p>
+
+    <div class="pilot__cta">
+      <a href="tel:+79108325238" class="btn">Согласовать пилот <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <p class="pilot__contact">
+      <span class="pilot__contact-label">контакт рабочей группы</span><br>
+      Зоткин Евгений · <a href="tel:+79108325238">+7 (910) 832-52-38</a> · компания «2КАД»
+    </p>
+  </section>
+
+</main>
+
+<!-- ============= COLOPHON (Ft4) ============= -->
+<footer class="colophon" id="colophon" role="contentinfo">
+  <dl>
+    <div class="colophon__row">
+      <dt>продукт</dt>
+      <dd>Цифровой помощник ГКУ «Центр управления земельными ресурсами Тверской области» в национальном мессенджере MAX: канал учреждения + мини-приложение с семью сценариями самообслуживания.</dd>
+    </div>
+    <div class="colophon__row">
+      <dt>стек</dt>
+      <dd>MAX Bot API (Node + TypeScript), мини-приложение на Vite + React + TypeScript, инфраструктура Timeweb Cloud (S3 + контейнеры). Совместимо с действующим стеком civic-проекта «Тверь в порядке» (tver4ever.ru).</dd>
+    </div>
+    <div class="colophon__row">
+      <dt>источники</dt>
+      <dd>cuzr.tverreg.ru — официальный сайт учреждения, разделы «Об учреждении», «Заявления», «Новости», «Перечень должников», «Реквизиты», «Обращения в электронной форме», «Контакты». Данные на 23.06.2026.</dd>
+    </div>
+    <div class="colophon__row">
+      <dt>контакты</dt>
+      <dd>Рабочая группа: Евгений Зоткин · <a href="mailto:info@2kad.ru">info@2kad.ru</a> · telegram @Evgeninho69. Подготовка пилота, техническая реализация, передача админки учреждению.</dd>
+    </div>
+    <div class="colophon__row">
+      <dt>правовые оговорки</dt>
+      <dd>Все цифры о нагрузке и порядке работы учреждения — публичные данные с официального сайта. Имена, кадастровые номера, ИНН организаций из перечня должников приведены в общедоступном виде, без изменений. Проект не заменяет действующие каналы подачи обращений (Госуслуги, МФЦ, почта) — дополняет их.</dd>
+    </div>
+    <div class="colophon__row">
+      <dt>версия документа</dt>
+      <dd>memo · 001 · 23.06.2026 · подготовлено для рассмотрения руководством ГКУ «ЦУЗР ТО».</dd>
+    </div>
+  </dl>
+</footer>
+
+</body>
+</html>
