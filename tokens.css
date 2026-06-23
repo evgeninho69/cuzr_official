@@ -713,13 +713,22 @@ a:focus-visible {
 
 /* Каждая секция article/.lede/.pilot/.colophon приходит на сцену один раз.
    Stagger 60 ms, общая длительность не больше ~500 ms. После — просто есть.
-   Никаких scroll-staggered fade-up на каждый шаг. Это long-document, не bento. */
+   Никаких scroll-staggered fade-up на каждый шаг. Это long-document, не bento.
+
+   Default: opacity 1 (контент виден сразу — для мобильного и для случая, когда JS упал).
+   На десктопе (≥641px) включается entrance-анимация через opacity 0 → 1 + 6px. */
 .reveal {
-  opacity: 0;
-  transform: translateY(6px);
+  opacity: 1;
+  transform: none;
   transition: opacity 460ms var(--ease-out),
               transform 460ms var(--ease-out);
   transition-delay: calc(var(--i, 0) * 60ms);
+}
+@media (min-width: 641px) {
+  .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 .reveal.is-in {
   opacity: 1;
@@ -755,12 +764,19 @@ a:focus-visible {
   to { opacity: 1; }
 }
 
-/* Stats: тонкое заполнение чернилами — слева направо за 1.2 с */
+/* Stats: тонкое заполнение чернилами — слева направо за 1.2 с.
+   Default visible — entrance-анимация только на десктопе. */
 .stats {
-  opacity: 0;
-  transform: translateY(4px);
+  opacity: 1;
+  transform: none;
   transition: opacity 500ms var(--ease-out),
               transform 500ms var(--ease-out);
+}
+@media (min-width: 641px) {
+  .stats:not(.is-in) {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 .stats.is-in {
   opacity: 1;
@@ -775,23 +791,35 @@ a:focus-visible {
 
 /* Pull-quote: тонкая типографическая «засечка» слева при появлении */
 .pullquote {
-  opacity: 0;
-  transform: translateY(4px);
+  opacity: 1;
+  transform: none;
   transition: opacity 600ms var(--ease-out),
               transform 600ms var(--ease-out);
+}
+@media (min-width: 641px) {
+  .pullquote:not(.is-in) {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 .pullquote.is-in {
   opacity: 1;
   transform: none;
 }
 
-/* Step rows: едва заметный slide-in. Не stagger через JS, через CSS-переменную --i */
+/* Step rows: едва заметный slide-in. Default visible — entrance только на десктопе. */
 .steps__item {
-  opacity: 0;
-  transform: translateY(4px);
+  opacity: 1;
+  transform: none;
   transition: opacity 360ms var(--ease-out),
               transform 360ms var(--ease-out);
   transition-delay: calc(var(--i, 0) * 40ms);
+}
+@media (min-width: 641px) {
+  .steps__item:not(.is-in) {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 .steps__item.is-in {
   opacity: 1;
@@ -840,10 +868,16 @@ a:focus-visible {
 
 /* Pilot CTA: тонкая тень, имитация "подняли перо" */
 .pilot {
-  opacity: 0;
-  transform: translateY(8px);
+  opacity: 1;
+  transform: none;
   transition: opacity 600ms var(--ease-out),
               transform 600ms var(--ease-out);
+}
+@media (min-width: 641px) {
+  .pilot:not(.is-in) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 .pilot.is-in {
   opacity: 1;
@@ -907,33 +941,26 @@ a:focus-visible {
   color: var(--color-accent);
 }
 
-/* ====== MOBILE: motion-off by default (no scroll-linked IO на узких viewport) ====== */
-/* Канон microinteractions.md: scroll-linked animations выключены ниже 40rem.
-   И как побочный эффект — никакого IntersectionObserver opacity-0 → 1 на мобильном,
-   потому что intersection на длинных страницах срабатывает с задержкой. */
+/* ====== MOBILE: ТОЛЬКО safety-net — текст виден сразу.
+   Все остальные эффекты (hover, masthead-анимация, number-tick, transitions) — работают.
+   Канон microinteractions.md: scroll-linked motion off ниже 40rem,
+   но это не значит "вырубить все эффекты" — это значит "не анимировать scroll trigger".
+*/
 @media (max-width: 40rem) {
+  /* Safety-net на случай, если JS не отработал: текст виден. */
+  .reveal:not(.is-in),
+  .stats:not(.is-in),
+  .pullquote:not(.is-in),
+  .steps__item:not(.is-in),
+  .pilot:not(.is-in) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* На мобильном не делаем stagger — текст должен появиться сразу,
+     без задержки в 60ms × N секций (старые браузеры могут фризить). */
   .reveal,
-  .stats,
-  .pullquote,
-  .steps__item,
-  .pilot,
-  .article__rule {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .masthead__issue,
-  .masthead__brand,
-  .masthead__sub,
-  .masthead__nav {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .steps__item,
-  .steps__num,
-  .steps__body {
-    transition: none !important;
+  .steps__item {
+    transition-delay: 0ms !important;
   }
 }
 

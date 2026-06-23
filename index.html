@@ -10,35 +10,53 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,30..100;1,9..144,400..600,30..100&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css">
   <script>
-    // IntersectionObserver-driven entrance + number tick.
-    // Один источник правды: --i в DOM задаёт порядок секций и шагов.
+    // Entrance + number tick. Безопасно для всех браузеров включая TG/MAX WebView.
     (function () {
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) {
-        // Сразу всё visible — CSS это увидит и отключит transitions.
         document.documentElement.classList.add('reduced-motion');
       }
 
-      // Helper: добавить .is-in всем reveal-элементам сразу
+      // Детект мобильного / TG WebView: узкий viewport ИЛИ touch-only
+      var w = window.innerWidth || document.documentElement.clientWidth;
+      var isNarrow = w <= 640;
+      var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      var isMobile = isNarrow || (isTouch && w < 900);
+
       function revealAll() {
         var all = document.querySelectorAll('.reveal, .article__rule, .stats, .pullquote, .pilot, .steps__item');
         for (var i = 0; i < all.length; i++) all[i].classList.add('is-in');
       }
 
-      // Если reduce-motion — показать всё, число-tick сделать мгновенно
-      if (reduce) {
-        revealAll();
-        // Мгновенно установить финальные значения чисел
+      function setFinalNumbers() {
         document.querySelectorAll('.stat__num[data-target]').forEach(function (el) {
           var t = parseFloat(el.getAttribute('data-target')) || 0;
           var s = el.getAttribute('data-suffix') || '';
           var isInt = t === Math.floor(t);
           el.textContent = (isInt ? t.toLocaleString('ru-RU') : t.toString()) + s;
         });
+      }
+
+      // === ALWAYS: показать всё через 800мс (страховка от любых глюков IO)
+      // На десктопе сработает уже после entrance-анимации; на мобильном — гарантия видимости
+      setTimeout(revealAll, 800);
+
+      if (reduce) {
+        revealAll();
+        setFinalNumbers();
         return;
       }
 
-      // ===== Reveal sections + rules =====
+      // На мобильном / TG WebView: skip entrance-анимацию и number-tick,
+      // сразу показать всё, чтобы текст не "моргал" и не залипал на 0.
+      // Hover-эффекты и анимации masthead ОСТАЮТСЯ — это безопасно и красиво.
+      if (isMobile) {
+        revealAll();
+        setFinalNumbers();
+        return;
+      }
+
+      // === ДЕСКТОП: настоящая entrance-анимация через IO
       var reveal = document.querySelectorAll('.reveal, .article__rule, .stats, .pullquote, .pilot');
       var hasIO = 'IntersectionObserver' in window;
 
@@ -56,7 +74,6 @@
         reveal.forEach(function (el) { el.classList.add('is-in'); });
       }
 
-      // ===== Step rows stagger via --i =====
       document.querySelectorAll('.steps__item').forEach(function (el, idx) {
         el.style.setProperty('--i', idx);
         if (hasIO) {
@@ -74,23 +91,6 @@
         }
       });
 
-      // ===== SAFETY NET: через 2 секунды показать всё, что ещё не показано =====
-      // Если мобильный браузер плохо триггерит IO, или viewport > высоты страницы,
-      // или JS выполнялся в фоне — текст не должен оставаться невидимым.
-      setTimeout(function () {
-        revealAll();
-        // И установить финальные числа, если number-tick ещё не дошёл до них
-        document.querySelectorAll('.stat__num[data-target]').forEach(function (el) {
-          if (!el.textContent || el.textContent === '0' || el.textContent === '0+') {
-            var t = parseFloat(el.getAttribute('data-target')) || 0;
-            var s = el.getAttribute('data-suffix') || '';
-            var isInt = t === Math.floor(t);
-            el.textContent = (isInt ? t.toLocaleString('ru-RU') : t.toString()) + s;
-          }
-        });
-      }, 2000);
-
-      // ===== Number tick on .stat__num[data-target] =====
       var nums = document.querySelectorAll('.stat__num[data-target]');
       if (hasIO && nums.length) {
         var ioNum = new IntersectionObserver(function (entries) {
@@ -105,7 +105,6 @@
             function step(ts) {
               if (start === null) start = ts;
               var p = Math.min(1, (ts - start) / dur);
-              // ease-out
               var eased = 1 - Math.pow(1 - p, 3);
               var v = target * eased;
               el.textContent = (isInt ? Math.floor(v).toLocaleString('ru-RU') : v.toFixed(1)) + suffix;
